@@ -17,5 +17,4 @@ public class ProductDto {
     @NotNull
     private PackageNameEnum packageName;
 
-
 }
