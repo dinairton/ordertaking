@@ -24,7 +24,7 @@ public class OrderService {
 
     public OrderDto create(OrderDto dto) {
 
-        for (ProductDto product : dto.getClient().getProducts()) {
+        for (ProductDto product : dto.getProducts()) {
             if (!product.getPackageName().name().contains(product.getProductName().name())) {
                 throw new BusinessException("Invalid product.");
             }
@@ -32,6 +32,7 @@ public class OrderService {
 
         dto.setOrderId(UUID.randomUUID());
         dto.setCreatedOn(LocalDateTime.now());
+        dto.getClient().setClientId(UUID.randomUUID());
 
         sendMessage(dto);
 
