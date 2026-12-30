@@ -10,6 +10,16 @@ services:
       RABBITMQ_DEFAULT_PASS: guest
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
+  mariadb:
+    image: mariadb:latest
+    container_name: mariadb
+    restart: unless-stopped
+    networks:
+      - app-network
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
   mailpit:
     image: axllent/mailpit:latest
     container_name: mailpit
@@ -19,3 +29,7 @@ services:
       - "8025:8025"
 volumes:
   rabbitmq_data:
+
+networks:
+  app-network:
+    external: true
