@@ -5,8 +5,6 @@ import com.ordertaking.controller.BusinessException;
 import com.ordertaking.dto.OrderDto;
 import com.ordertaking.dto.ProductDto;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 
@@ -17,10 +15,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class OrderService {
 
-    private static final Logger logger = LoggerFactory.getLogger(OrderService.class);
-
     private final RabbitTemplate rabbitTemplate;
-
 
     public OrderDto create(OrderDto dto) {
 
