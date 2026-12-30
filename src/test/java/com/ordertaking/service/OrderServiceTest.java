@@ -24,20 +24,11 @@ public class OrderServiceTest {
             new RabbitMQContainer("rabbitmq:3.13-management");
 
     @DynamicPropertySource
-    static void configureRabbitMQ(
-            DynamicPropertyRegistry registry) {
-
-        registry.add("spring.rabbitmq.host",
-                rabbitMQ::getHost);
-
-        registry.add("spring.rabbitmq.port",
-                rabbitMQ::getAmqpPort);
-
-        registry.add("spring.rabbitmq.username",
-                rabbitMQ::getAdminUsername);
-
-        registry.add("spring.rabbitmq.password",
-                rabbitMQ::getAdminPassword);
+    static void configureRabbitMQ(DynamicPropertyRegistry registry) {
+        registry.add("spring.rabbitmq.host",rabbitMQ::getHost);
+        registry.add("spring.rabbitmq.port",rabbitMQ::getAmqpPort);
+        registry.add("spring.rabbitmq.username",rabbitMQ::getAdminUsername);
+        registry.add("spring.rabbitmq.password",rabbitMQ::getAdminPassword);
     }
 
     @Autowired
