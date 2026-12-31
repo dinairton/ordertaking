@@ -3,6 +3,7 @@ package com.ordertaking.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
@@ -22,10 +23,12 @@ public class OrderDto {
     private UUID orderId;
 
     @NotNull(message = "Client is required")
+    @Valid
     private ClientDto client;
 
     @NotNull(message = "Products is required")
     @NotEmpty
+    @Valid
     private List<ProductDto> products;
 
     @Schema(accessMode = Schema.AccessMode.READ_ONLY)
